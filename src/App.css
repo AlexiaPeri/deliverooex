@@ -118,7 +118,7 @@ body {
 .category-filters {
   display: flex;
   gap: 8px;
-  margin-bottom: 28px;
+  margin-bottom: 12px;
   flex-wrap: wrap;
 }
 
@@ -679,4 +679,105 @@ body {
   font-size: 0.8rem;
   color: #9aaba0;
   margin-bottom: 8px;
+}
+
+/* ─── Healthy Meal ────────────────────────────────────── */
+.healthy-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 6px 14px;
+  background: #e6faf8;
+  border: 1.5px solid #b8ebe5;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #006d65;
+  cursor: pointer;
+}
+
+.healthy-entry:hover {
+  border-color: #00c1b2;
+}
+
+.healthy-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+
+.healthy-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.healthy-modes .filter-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.healthy-exit {
+  background: none;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #006d65;
+  cursor: pointer;
+}
+
+.menu-message {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6b7c71;
+  background: white;
+  border: 1px dashed #d8d4cf;
+  border-radius: 8px;
+}
+
+.estimates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  color: #3f5247;
+}
+
+.estimates-label {
+  padding: 0 6px;
+  background: #e6faf8;
+  border-radius: 4px;
+  font-weight: 700;
+  color: #006d65;
+}
+
+.estimates-kcal {
+  font-weight: 800;
+}
+
+/* ─── Small screens ───────────────────────────────────── */
+@media (max-width: 760px) {
+  .app-header {
+    padding: 0 16px;
+  }
+
+  .app-header h1,
+  .delivery-eta {
+    display: none;
+  }
+
+  .menu {
+    padding: 24px 16px;
+  }
+
+  .dish-grid {
+    grid-template-columns: 1fr;
+  }
 }
