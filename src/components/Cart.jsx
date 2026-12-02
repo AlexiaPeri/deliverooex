@@ -1,9 +1,10 @@
+import { TAX_RATE } from "../data";
 import { cartSubtotal } from "../utils/cartQuantity";
 
 export default function Cart({ cart, isOpen, onClose, onRemove, onCheckout }) {
-  const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+  const subtotal = cartSubtotal(cart);
 
-  const tax = subtotal * 0.20;
+  const tax = subtotal * TAX_RATE;
   const total = subtotal + tax;
 
   return (
@@ -25,7 +26,7 @@ export default function Cart({ cart, isOpen, onClose, onRemove, onCheckout }) {
                 <span className="cart-item-qty">x{item.quantity}</span>
               </div>
               <span className="cart-item-price">€{(item.price * item.quantity).toFixed(2)}</span>
-              <button className="remove-btn" onClick={() => onRemove()}>✕</button>
+              <button className="remove-btn" onClick={() => onRemove(item.id)}>✕</button>
             </li>
           ))}
         </ul>
@@ -37,7 +38,7 @@ export default function Cart({ cart, isOpen, onClose, onRemove, onCheckout }) {
           <span>€{subtotal.toFixed(2)}</span>
         </div>
         <div className="cart-totals-row">
-          <span>Tax (10%)</span>
+          <span>Tax ({TAX_RATE * 100}%)</span>
           <span>€{tax.toFixed(2)}</span>
         </div>
         <div className="cart-totals-row total">

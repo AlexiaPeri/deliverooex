@@ -9,6 +9,8 @@ import "./App.css";
 export default function App() {
   const [cart, setCart] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
+  // null: full menu, "pick": Healthy Meal with no mode chosen yet, otherwise a mode id.
+  const [healthyMode, setHealthyMode] = useState(null);
   const [showPayment, setShowPayment] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
 
@@ -24,7 +26,7 @@ export default function App() {
   }
 
   function removeFromCart(id) {
-    setCart(cart.filter((item) => item.id === id));
+    setCart(cart.filter((item) => item.id !== id));
   }
 
   const cartCount = cartItemCount(cart);
@@ -59,6 +61,8 @@ export default function App() {
           dishes={dishes}
           selectedCategory={selectedCategory}
           onCategoryChange={setSelectedCategory}
+          healthyMode={healthyMode}
+          onHealthyModeChange={setHealthyMode}
           onAddToCart={addToCart}
         />
       </main>
